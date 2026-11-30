@@ -1,16 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
 
-<?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="mediavault.mediavault.HelloController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-    </padding>
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="mediavault.mediavault.controllers.MainController"
+            stylesheets="@style.css">
 
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
-</VBox>
+    <left>
+        <VBox prefWidth="230" spacing="20" styleClass="sidebar">
+            <padding>
+                <Insets top="30" right="20" bottom="25" left="20"/>
+            </padding>
+
+            <Label text="MediaVault" styleClass="logo-text"/>
+
+            <Separator/>
+
+            <Button text="Home" onAction="#showHome" styleClass="nav-button"/>
+            <Button text="My Library" onAction="#showLibrary" styleClass="nav-button"/>
+            <Button text="Artists &amp; Concerts" onAction="#showEvents" styleClass="nav-button"/>
+            <Button text="Profile" onAction="#showProfile" styleClass="nav-button"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Button text="Log Out" onAction="#logout" styleClass="logout-button"/>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-area"/>
+    </center>
+
+</BorderPane>

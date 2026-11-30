@@ -1,14 +1,79 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="$CONTROLLER_NAME$"
-            prefHeight="400.0" prefWidth="600.0" >
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="mediavault.mediavault.controllers.LibraryController"
+      spacing="20"
+      styleClass="page">
 
-</AnchorPane>
+    <padding>
+        <Insets top="35" right="40" bottom="35" left="40"/>
+    </padding>
+
+    <VBox spacing="5">
+        <Label text="My Library" styleClass="page-title"/>
+        <Label text="All your favorite media in one place."
+               styleClass="subtitle"/>
+    </VBox>
+
+    <HBox spacing="12">
+        <TextField fx:id="searchField"
+                   promptText="Search by title..."
+                   HBox.hgrow="ALWAYS"
+                   onAction="#searchMedia"/>
+
+        <ComboBox fx:id="typeFilter"
+                  promptText="All Types"
+                  onAction="#filterMedia"
+                  prefWidth="160"/>
+
+        <Button text="+ Add Media"
+                onAction="#openAddMedia"
+                styleClass="primary-button"/>
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <CheckBox fx:id="deleteMode"
+                  text="Select items to delete"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button text="Delete Selected"
+                onAction="#deleteSelected"
+                styleClass="danger-button"/>
+    </HBox>
+
+    <TableView fx:id="mediaTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="titleColumn"
+                         text="Title"
+                         prefWidth="220"/>
+
+            <TableColumn fx:id="typeColumn"
+                         text="Type"
+                         prefWidth="120"/>
+
+            <TableColumn fx:id="genreColumn"
+                         text="Genre"
+                         prefWidth="140"/>
+
+            <TableColumn fx:id="platformColumn"
+                         text="Platform"
+                         prefWidth="140"/>
+
+            <TableColumn fx:id="statusColumn"
+                         text="Status"
+                         prefWidth="120"/>
+
+            <TableColumn fx:id="yearColumn"
+                         text="Year"
+                         prefWidth="90"/>
+        </columns>
+    </TableView>
+
+</VBox>
+

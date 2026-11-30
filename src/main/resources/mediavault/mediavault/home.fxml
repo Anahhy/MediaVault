@@ -1,14 +1,70 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="$CONTROLLER_NAME$"
-            prefHeight="400.0" prefWidth="600.0" >
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="mediavault.mediavault.controllers.HomeController"
+            fitToWidth="true"
+            styleClass="page-scroll">
 
-</AnchorPane>
+    <VBox spacing="25">
+        <padding>
+            <Insets top="35" right="40" bottom="35" left="40"/>
+        </padding>
+
+        <VBox spacing="5">
+            <Label text="Welcome to MediaVault" styleClass="page-title"/>
+            <Label text="Keep track of the things you love."
+                   styleClass="subtitle"/>
+        </VBox>
+
+        <HBox spacing="15">
+            <VBox spacing="10" styleClass="stat-card" HBox.hgrow="ALWAYS">
+                <Label text="Your Collection" styleClass="card-heading"/>
+                <Label fx:id="mediaCountLabel" text="0 Items"
+                       styleClass="stat-number"/>
+            </VBox>
+
+            <VBox spacing="10" styleClass="stat-card" HBox.hgrow="ALWAYS">
+                <Label text="Upcoming Events" styleClass="card-heading"/>
+                <Label fx:id="eventCountLabel" text="0 Events"
+                       styleClass="stat-number"/>
+            </VBox>
+        </HBox>
+
+        <HBox alignment="CENTER_LEFT">
+            <Label text="Recently Added" styleClass="section-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="View Library"
+                    onAction="#openLibrary"
+                    styleClass="secondary-button"/>
+        </HBox>
+
+        <ListView fx:id="recentMediaList" prefHeight="180"/>
+
+        <HBox alignment="CENTER_LEFT">
+            <Label text="Upcoming Concerts &amp; Events"
+                   styleClass="section-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="View Events"
+                    onAction="#openEvents"
+                    styleClass="secondary-button"/>
+        </HBox>
+
+        <ListView fx:id="upcomingEventsList" prefHeight="180"/>
+
+        <HBox spacing="15">
+            <Button text="+ Add Media"
+                    onAction="#openAddMedia"
+                    styleClass="primary-button"/>
+
+            <Button text="+ Add Event"
+                    onAction="#openAddEvent"
+                    styleClass="secondary-button"/>
+        </HBox>
+
+    </VBox>
+</ScrollPane>

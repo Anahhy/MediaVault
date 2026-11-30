@@ -1,14 +1,64 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="$CONTROLLER_NAME$"
-            prefHeight="400.0" prefWidth="600.0" >
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="mediavault.mediavault.controllers.AddEventController"
+            fitToWidth="true"
+            styleClass="page-scroll">
 
-</AnchorPane>
+    <VBox spacing="18" maxWidth="650">
+        <padding>
+            <Insets top="35" right="40" bottom="35" left="40"/>
+        </padding>
+
+        <VBox spacing="5">
+            <Label text="Add an Event" styleClass="page-title"/>
+            <Label text="Keep track of concerts and upcoming events."
+                   styleClass="subtitle"/>
+        </VBox>
+
+        <VBox spacing="7">
+            <Label text="Artist" styleClass="field-label"/>
+            <TextField fx:id="artistField"
+                       promptText="Artist or performer name"/>
+        </VBox>
+
+        <VBox spacing="7">
+            <Label text="Venue" styleClass="field-label"/>
+            <TextField fx:id="venueField"
+                       promptText="Event venue"/>
+        </VBox>
+
+        <VBox spacing="7">
+            <Label text="City" styleClass="field-label"/>
+            <TextField fx:id="cityField"
+                       promptText="City"/>
+        </VBox>
+
+        <VBox spacing="7">
+            <Label text="Event Date" styleClass="field-label"/>
+            <DatePicker fx:id="eventDatePicker"
+                        promptText="Select event date"
+                        maxWidth="Infinity"/>
+        </VBox>
+
+        <Label fx:id="errorLabel"
+               styleClass="error-label"
+               wrapText="true"/>
+
+        <HBox spacing="12">
+            <Button text="Save Event"
+                    onAction="#saveEvent"
+                    styleClass="primary-button"/>
+
+            <Button text="Cancel"
+                    onAction="#cancel"
+                    styleClass="secondary-button"/>
+        </HBox>
+
+    </VBox>
+</ScrollPane>

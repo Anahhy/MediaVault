@@ -1,14 +1,59 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="$CONTROLLER_NAME$"
-            prefHeight="400.0" prefWidth="600.0" >
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="mediavault.mediavault.controllers.MediaDetailsController"
+      spacing="20"
+      styleClass="page">
 
-</AnchorPane>
+    <padding>
+        <Insets top="35" right="40" bottom="35" left="40"/>
+    </padding>
+
+    <Button text="← Back to Library"
+            onAction="#goBack"
+            styleClass="secondary-button"
+            maxWidth="200"/>
+
+    <VBox spacing="8" styleClass="profile-card">
+        <Label text="Media Details" styleClass="section-title"/>
+
+        <Label fx:id="titleLabel"
+               text="Media Title"
+               styleClass="page-title"/>
+
+        <Separator/>
+
+        <Label text="Type" styleClass="field-label"/>
+        <Label fx:id="typeLabel" text="Type"/>
+
+        <Label text="Genre" styleClass="field-label"/>
+        <Label fx:id="genreLabel" text="Genre"/>
+
+        <Label text="Platform" styleClass="field-label"/>
+        <Label fx:id="platformLabel" text="Platform"/>
+
+        <Label text="Status" styleClass="field-label"/>
+        <Label fx:id="statusLabel" text="Status"/>
+
+        <Label text="Release Year" styleClass="field-label"/>
+        <Label fx:id="yearLabel" text="Year"/>
+
+        <Label text="Notes" styleClass="field-label"/>
+        <TextArea fx:id="notesArea"
+                  editable="false"
+                  wrapText="true"
+                  prefRowCount="4"/>
+    </VBox>
+
+    <Button text="Delete Media"
+            onAction="#deleteMedia"
+            styleClass="danger-button"
+            maxWidth="200"/>
+
+</VBox>

@@ -1,0 +1,11 @@
+id,userId,artist,venue,city,date
+"1","1","Fleetwood Mac Tribute Night","The Paramount Theatre","Austin","2026-11-14"
+"2","1","Khruangbin","Moody Center","Austin","2027-02-06"
+"3","1","Leon Bridges","Majestic Theatre","San Antonio","2027-03-20"
+"4","2","Hozier","Frost Bank Center","San Antonio","2026-12-05"
+"5","2","Phoebe Bridgers","House of Blues","Houston","2027-01-23"
+"6","2","Vampire Weekend","Toyota Music Factory","Irving","2027-04-10"
+"7","3","Tyler Childers","Whitewater Amphitheater","New Braunfels","2026-11-07"
+"8","3","Gary Clark Jr.","Stubb's BBQ","Austin","2027-02-27"
+"9","3","Turnstile","Paper Tiger","San Antonio","2027-05-15"
+"10","1","Kanye","Moody Center","Austin","2026-11-28"

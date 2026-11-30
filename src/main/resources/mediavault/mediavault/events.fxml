@@ -1,14 +1,53 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="$CONTROLLER_NAME$"
-            prefHeight="400.0" prefWidth="600.0" >
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="mediavault.mediavault.controllers.EventsController"
+      spacing="20"
+      styleClass="page">
 
-</AnchorPane>
+    <padding>
+        <Insets top="35" right="40" bottom="35" left="40"/>
+    </padding>
+
+    <VBox spacing="5">
+        <Label text="Artists &amp; Concerts" styleClass="page-title"/>
+        <Label text="Keep track of the events you're excited about."
+               styleClass="subtitle"/>
+    </VBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="15">
+        <Button text="‹"
+                onAction="#previousMonth"
+                styleClass="secondary-button"/>
+
+        <Label fx:id="monthLabel"
+               text="Month Year"
+               styleClass="section-title"/>
+
+        <Button text="›"
+                onAction="#nextMonth"
+                styleClass="secondary-button"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button text="+ Add Event"
+                onAction="#openAddEvent"
+                styleClass="primary-button"/>
+    </HBox>
+
+    <GridPane fx:id="calendarGrid"
+              hgap="8"
+              vgap="8"
+              styleClass="calendar-grid"
+              VBox.vgrow="ALWAYS"/>
+
+    <Label text="Your Upcoming Events" styleClass="section-title"/>
+
+    <ListView fx:id="eventsList" prefHeight="180"/>
+
+</VBox>

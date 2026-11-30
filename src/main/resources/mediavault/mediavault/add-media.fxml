@@ -1,14 +1,86 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="$CONTROLLER_NAME$"
-            prefHeight="400.0" prefWidth="600.0" >
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="mediavault.mediavault.controllers.AddMediaController"
+            fitToWidth="true"
+            styleClass="page-scroll">
 
-</AnchorPane>
+    <VBox spacing="18" maxWidth="650">
+        <padding>
+            <Insets top="35" right="40" bottom="35" left="40"/>
+        </padding>
+
+        <VBox spacing="5">
+            <Label text="Add to Your Library" styleClass="page-title"/>
+            <Label text="Save a new item to your collection."
+                   styleClass="subtitle"/>
+        </VBox>
+
+        <VBox spacing="7">
+            <Label text="Title" styleClass="field-label"/>
+            <TextField fx:id="titleField"
+                       promptText="Enter title"/>
+        </VBox>
+
+        <VBox spacing="7">
+            <Label text="Media Type" styleClass="field-label"/>
+            <ComboBox fx:id="typeComboBox"
+                      promptText="Select a type"
+                      editable="true"
+                      maxWidth="Infinity"/>
+        </VBox>
+
+        <VBox spacing="7">
+            <Label text="Genre" styleClass="field-label"/>
+            <TextField fx:id="genreField"
+                       promptText="Example: Fantasy, Action, Pop"/>
+        </VBox>
+
+        <VBox spacing="7">
+            <Label text="Platform" styleClass="field-label"/>
+            <TextField fx:id="platformField"
+                       promptText="Example: Netflix, Steam, Spotify"/>
+        </VBox>
+
+        <VBox spacing="7">
+            <Label text="Status" styleClass="field-label"/>
+            <ComboBox fx:id="statusComboBox"
+                      promptText="Select status"
+                      maxWidth="Infinity"/>
+        </VBox>
+
+        <VBox spacing="7">
+            <Label text="Release Year" styleClass="field-label"/>
+            <TextField fx:id="releaseYearField"
+                       promptText="Optional"/>
+        </VBox>
+
+        <VBox spacing="7">
+            <Label text="Notes" styleClass="field-label"/>
+            <TextArea fx:id="notesArea"
+                      promptText="Add personal notes..."
+                      prefRowCount="4"
+                      wrapText="true"/>
+        </VBox>
+
+        <Label fx:id="errorLabel"
+               styleClass="error-label"
+               wrapText="true"/>
+
+        <HBox spacing="12">
+            <Button text="Save Media"
+                    onAction="#saveMedia"
+                    styleClass="primary-button"/>
+
+            <Button text="Cancel"
+                    onAction="#cancel"
+                    styleClass="secondary-button"/>
+        </HBox>
+
+    </VBox>
+</ScrollPane>
