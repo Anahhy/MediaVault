@@ -15,7 +15,7 @@ public class RegisterController {
     @FXML private TextField emailField;
     @FXML private PasswordField passwordField;
     @FXML private PasswordField confirmPasswordField;
-    @FXML private Label messageLabel;
+    @FXML private Label errorLabel;
 
     private final UserDAO userDAO = new UserDAO();
 
@@ -28,12 +28,12 @@ public class RegisterController {
 
         if (email.isBlank() || password.isBlank()
                 || confirm.isBlank()) {
-            messageLabel.setText("Complete all fields.");
+            errorLabel.setText("Complete all fields.");
             return;
         }
 
         if (!password.equals(confirm)) {
-            messageLabel.setText("Passwords do not match.");
+            errorLabel.setText("Passwords do not match.");
             return;
         }
 
@@ -41,17 +41,17 @@ public class RegisterController {
             boolean success = userDAO.register("", email, password);
 
             if (success) {
-                messageLabel.setText(
+                errorLabel.setText(
                         "Account created! Please log in."
                 );
             } else {
-                messageLabel.setText(
+                errorLabel.setText(
                         "An account with this email already exists."
                 );
             }
 
         } catch (Exception e) {
-            messageLabel.setText("Registration error.");
+            errorLabel.setText("Registration error.");
             e.printStackTrace();
         }
     }
