@@ -46,8 +46,12 @@
               styleClass="calendar-grid"
               VBox.vgrow="ALWAYS"/>
 
-    <Label text="Your Upcoming Events" styleClass="section-title"/>
+    <Label text="Your Events" styleClass="section-title"/>
 
     <ListView fx:id="eventsList" prefHeight="180"/>
+
+    <Button text="Delete Selected"
+            onAction="#deleteSelected"
+            styleClass="danger-button"/>
 
 </VBox>

@@ -10,6 +10,11 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 
+/**
+ * Controller for the "Add to Your Library" screen (add-media.fxml).
+ * Validates the form, saves a new media item through MediaDAO, and returns
+ * to the library once the item has been saved.
+ */
 public class AddMediaController {
 
     @FXML private TextField titleField;
@@ -26,6 +31,12 @@ public class AddMediaController {
     private int currentUserId;
     private String currentEmail;
 
+    /**
+     * Stores the logged-in user and fills the type and status drop-downs.
+     *
+     * @param id    the id of the logged-in user
+     * @param email the email of the logged-in user
+     */
     public void setCurrentUser(int id, String email) {
 
         currentUserId = id;
@@ -43,6 +54,10 @@ public class AddMediaController {
         );
     }
 
+    /**
+     * Opens a dialog that lets the user create a custom media type and
+     * selects it in the type drop-down.
+     */
     @FXML
     public void createNewType() {
 
@@ -67,6 +82,11 @@ public class AddMediaController {
         });
     }
 
+    /**
+     * Handles the Save Media button. Checks the title, type and release
+     * year, saves the item through MediaDAO, and returns to the library on
+     * success. If anything fails, an error message is shown instead.
+     */
     @FXML
     public void saveMedia() {
 
@@ -110,7 +130,7 @@ public class AddMediaController {
 
         try {
             if (mediaDAO.addMedia(media)) {
-                errorLabel.setText("Media added successfully!");
+                returnToMain();
             } else {
                 errorLabel.setText("Could not save media.");
             }
@@ -121,11 +141,17 @@ public class AddMediaController {
         }
     }
 
+    /**
+     * Handles the Cancel button. Returns to the library without saving.
+     */
     @FXML
     public void cancel() {
         returnToMain();
     }
 
+    /**
+     * Reloads the main window for the current user and shows the library page.
+     */
     private void returnToMain() {
         try {
             FXMLLoader loader = new FXMLLoader(
@@ -149,4 +175,3 @@ public class AddMediaController {
         }
     }
 }
-

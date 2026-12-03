@@ -1,4 +1,3 @@
-
 package mediavault.mediavault.controllers;
 
 import mediavault.mediavault.dao.MediaDAO;
@@ -10,12 +9,16 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.scene.input.MouseButton;
 import javafx.stage.Stage;
 
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Controller for the My Library page (library.fxml).
+ * Shows the user's media in a table that can be searched and filtered by
+ * type, and lets them add new items or delete selected ones.
+ */
 public class LibraryController {
 
     @FXML private TextField searchField;
@@ -35,6 +38,11 @@ public class LibraryController {
     private int currentUserId;
     private String currentEmail;
 
+    /**
+     * Called by JavaFX after the FXML is loaded. Allows several rows to be
+     * selected at once and tells each table column which value of a Media
+     * object to display.
+     */
     @FXML
     public void initialize() {
 
@@ -68,49 +76,15 @@ public class LibraryController {
                                 ? ""
                                 : c.getValue().getReleaseYear().toString()
                 ));
-
-        // Double-click a row to open its details page.
-        // (Single click is left alone so rows can still be selected for delete.)
-        mediaTable.setRowFactory(table -> {
-            TableRow<Media> row = new TableRow<>();
-
-            row.setOnMouseClicked(event -> {
-                if (event.getButton() == MouseButton.PRIMARY
-                        && event.getClickCount() == 2
-                        && !row.isEmpty()) {
-                    openMediaDetails(row.getItem());
-                }
-            });
-
-            return row;
-        });
     }
 
-    private void openMediaDetails(Media media) {
-
-        try {
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource(
-                            "/mediavault/mediavault/media-details.fxml"
-                    )
-            );
-
-            Parent root = loader.load();
-
-            MediaDetailsController controller = loader.getController();
-
-            controller.setMedia(
-                    media.getId(), currentUserId, currentEmail
-            );
-
-            Stage stage = (Stage) mediaTable.getScene().getWindow();
-            stage.setScene(new Scene(root));
-
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-
+    /**
+     * Stores the logged-in user, fills the type filter with "All" plus every
+     * media type the user has, and loads the table.
+     *
+     * @param id    the id of the logged-in user
+     * @param email the email of the logged-in user
+     */
     public void setCurrentUser(int id, String email) {
 
         currentUserId = id;
@@ -134,16 +108,26 @@ public class LibraryController {
         loadMedia();
     }
 
+    /**
+     * Handles the search box. Reloads the table using the new search text.
+     */
     @FXML
     public void searchMedia() {
         loadMedia();
     }
 
+    /**
+     * Handles the type filter. Reloads the table using the selected type.
+     */
     @FXML
     public void filterMedia() {
         loadMedia();
     }
 
+    /**
+     * Reloads the table with the user's media that match the search text and
+     * the selected type, newest first.
+     */
     private void loadMedia() {
 
         try {
@@ -180,6 +164,9 @@ public class LibraryController {
         }
     }
 
+    /**
+     * Handles the Add button. Opens the add-media form for the current user.
+     */
     @FXML
     public void openAddMedia() {
 
@@ -207,6 +194,11 @@ public class LibraryController {
         }
     }
 
+    /**
+     * Handles the Delete Selected button. Asks for confirmation, deletes the
+     * selected rows through MediaDAO and refreshes the table. Shows a message
+     * instead if no rows are selected.
+     */
     @FXML
     public void deleteSelected() {
 
@@ -250,6 +242,3 @@ public class LibraryController {
         });
     }
 }
-
-
-

@@ -10,6 +10,10 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 
+/**
+ * Controller for the login screen (login.fxml).
+ * Checks the entered credentials and opens the main window on success.
+ */
 public class LoginController {
 
     @FXML private TextField emailField;
@@ -18,6 +22,11 @@ public class LoginController {
 
     private final UserDAO userDAO = new UserDAO();
 
+    /**
+     * Handles the Log In button. Validates the email and password through
+     * UserDAO; on success loads main.fxml and passes it the logged-in user,
+     * otherwise shows an error message.
+     */
     @FXML
     public void login() {
         try {
@@ -57,6 +66,9 @@ public class LoginController {
         }
     }
 
+    /**
+     * Handles the Register link. Switches the window to the register screen.
+     */
     @FXML
     public void openRegister() {
         try {

@@ -1,4 +1,3 @@
-
 package mediavault.mediavault.controllers;
 
 import mediavault.mediavault.dao.MediaDAO;
@@ -11,6 +10,11 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 
+/**
+ * Controller for the media details screen (media-details.fxml).
+ * Shows every field of one media item and lets the user delete it or go
+ * back to the library.
+ */
 public class MediaDetailsController {
 
     @FXML private Label titleLabel;
@@ -27,6 +31,14 @@ public class MediaDetailsController {
     private int currentUserId;
     private String currentEmail;
 
+    /**
+     * Loads one media item and shows its details. Empty fields are shown as
+     * "Not specified".
+     *
+     * @param id     the id of the media item to show
+     * @param userId the id of the logged-in user
+     * @param email  the email of the logged-in user
+     */
     public void setMedia(int id, int userId, String email) {
 
         mediaId = id;
@@ -60,17 +72,30 @@ public class MediaDetailsController {
         }
     }
 
+    /**
+     * Returns the text to display for a field, or "Not specified" if it is empty.
+     *
+     * @param text the field value, which may be null
+     * @return the text, or "Not specified" if it is null or blank
+     */
     private String value(String text) {
         return text == null || text.isBlank()
                 ? "Not specified"
                 : text;
     }
 
+    /**
+     * Handles the Back button. Returns to the library page.
+     */
     @FXML
     public void goBack() {
         returnToLibrary();
     }
 
+    /**
+     * Handles the Delete button. Asks for confirmation, deletes the item
+     * through MediaDAO, then returns to the library page.
+     */
     @FXML
     public void deleteMedia() {
 
@@ -95,6 +120,9 @@ public class MediaDetailsController {
         });
     }
 
+    /**
+     * Reloads the main window for the current user and shows the library page.
+     */
     private void returnToLibrary() {
         try {
             FXMLLoader loader = new FXMLLoader(
@@ -118,5 +146,3 @@ public class MediaDetailsController {
         }
     }
 }
-
-

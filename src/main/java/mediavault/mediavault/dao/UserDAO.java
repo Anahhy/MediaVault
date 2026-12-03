@@ -1,4 +1,3 @@
-
 package mediavault.mediavault.dao;
 
 import mediavault.mediavault.models.User;
@@ -8,16 +7,44 @@ import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
 
+/**
+ * Data access class for user accounts, stored in data/users.csv
+ * (columns: id, name, email, password). Handles registering, logging in,
+ * looking up and deleting users. Passwords are stored as BCrypt hashes; an
+ * old plain-text password is converted to a hash the first time its owner
+ * logs in.
+ */
 public class UserDAO {
 
     private static final String FILE = "users.csv";
     private static final String HEADER = "id,name,email,password";
 
+    /**
+     * Registers a new user who has no name.
+     *
+     * @param email    the new user's email
+     * @param password the new user's password
+     * @return true if the user was saved, false if the email is already used
+     * @throws SQLException if the email or password is missing, or the file
+     *                      cannot be read or written
+     */
     public boolean register(String email, String password)
             throws SQLException {
         return register("", email, password);
     }
 
+    /**
+     * Registers a new user. The password is hashed with BCrypt and the new
+     * user gets the next free id.
+     *
+     * @param name     the user's name (may be empty)
+     * @param email    the user's email
+     * @param password the user's password
+     * @return true if the user was saved, false if an account with this email
+     *         already exists
+     * @throws SQLException if the name, email or password is null, the email or
+     *                      password is blank, or the file cannot be read or written
+     */
     public boolean register(String name, String email, String password)
             throws SQLException {
 
@@ -59,6 +86,15 @@ public class UserDAO {
         }
     }
 
+    /**
+     * Checks whether an account with this email already exists, ignoring
+     * upper and lower case.
+     *
+     * @param email the email to look for
+     * @return true if the email is registered; false if it is not, or if the
+     *         email is null or blank
+     * @throws SQLException if the file cannot be read
+     */
     public boolean emailExists(String email) throws SQLException {
 
         if (email == null || email.isBlank()) {
@@ -79,6 +115,18 @@ public class UserDAO {
         }
     }
 
+    /**
+     * Checks an email and password. A stored password that starts with a
+     * BCrypt prefix is verified with BCrypt. Any other stored password is
+     * compared as plain text and, if it matches, is replaced with a hash in the
+     * file.
+     *
+     * @param email    the email entered by the user
+     * @param password the password entered by the user
+     * @return the matching User, or null if the email or password is wrong
+     * @throws SQLException if the file cannot be read or written, or a stored
+     *                      user id is not a number
+     */
     public User login(String email, String password)
             throws SQLException {
 
@@ -136,6 +184,13 @@ public class UserDAO {
         }
     }
 
+    /**
+     * Finds a user by id.
+     *
+     * @param userId the id of the user
+     * @return the user, or null if no user has that id
+     * @throws SQLException if the file cannot be read
+     */
     public User getUserById(int userId) throws SQLException {
 
         try {
@@ -158,6 +213,13 @@ public class UserDAO {
         }
     }
 
+    /**
+     * Deletes a user together with all of that user's media and events.
+     *
+     * @param userId the id of the user to delete
+     * @return true if the user was deleted, false if no user has that id
+     * @throws SQLException if a file cannot be read or written
+     */
     public boolean deleteUser(int userId) throws SQLException {
 
         try {
@@ -188,5 +250,3 @@ public class UserDAO {
         }
     }
 }
-
-

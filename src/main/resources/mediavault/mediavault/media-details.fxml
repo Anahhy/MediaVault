@@ -8,8 +8,8 @@
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="mediavault.mediavault.controllers.MediaDetailsController"
       spacing="20"
-      styleClass="page"
-      stylesheets="@style.css">
+      stylesheets="@style.css"
+      styleClass="page">
 
     <padding>
         <Insets top="35" right="40" bottom="35" left="40"/>
