@@ -14,7 +14,7 @@ public class LoginController {
 
     @FXML private TextField emailField;
     @FXML private PasswordField passwordField;
-    @FXML private Label messageLabel;
+    @FXML private Label errorLabel;
 
     private final UserDAO userDAO = new UserDAO();
 
@@ -27,7 +27,7 @@ public class LoginController {
             );
 
             if (user == null) {
-                messageLabel.setText("Invalid email or password.");
+                errorLabel.setText("Invalid email or password.");
                 return;
             }
 
@@ -52,7 +52,7 @@ public class LoginController {
             stage.setTitle("Media Vault");
 
         } catch (Exception e) {
-            messageLabel.setText("Login failed.");
+            errorLabel.setText("Login failed.");
             e.printStackTrace();
         }
     }

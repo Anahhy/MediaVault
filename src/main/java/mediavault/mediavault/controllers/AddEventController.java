@@ -17,7 +17,7 @@ public class AddEventController {
     @FXML private TextField venueField;
     @FXML private TextField cityField;
     @FXML private DatePicker eventDatePicker;
-    @FXML private Label messageLabel;
+    @FXML private Label errorLabel;
 
     private final EventDAO eventDAO = new EventDAO();
 
@@ -40,7 +40,7 @@ public class AddEventController {
                 || city.isBlank()
                 || eventDatePicker.getValue() == null) {
 
-            messageLabel.setText("Complete all fields.");
+            errorLabel.setText("Complete all fields.");
             return;
         }
 
@@ -55,13 +55,13 @@ public class AddEventController {
 
         try {
             if (eventDAO.addEvent(event)) {
-                messageLabel.setText("Concert added successfully!");
+                errorLabel.setText("Concert added successfully!");
             } else {
-                messageLabel.setText("Could not save concert.");
+                errorLabel.setText("Could not save concert.");
             }
 
         } catch (Exception e) {
-            messageLabel.setText("Could not save concert.");
+            errorLabel.setText("Could not save concert.");
             e.printStackTrace();
         }
     }
