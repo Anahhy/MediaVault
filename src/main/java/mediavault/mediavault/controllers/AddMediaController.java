@@ -19,7 +19,7 @@ public class AddMediaController {
     @FXML private ComboBox<String> statusComboBox;
     @FXML private TextField releaseYearField;
     @FXML private TextArea notesArea;
-    @FXML private Label messageLabel;
+    @FXML private Label errorLabel;
 
     private final MediaDAO mediaDAO = new MediaDAO();
 
@@ -74,7 +74,7 @@ public class AddMediaController {
         String type = typeComboBox.getValue();
 
         if (title.isBlank() || type == null) {
-            messageLabel.setText(
+            errorLabel.setText(
                     "Title and media type are required."
             );
             return;
@@ -92,7 +92,7 @@ public class AddMediaController {
             }
 
         } catch (NumberFormatException e) {
-            messageLabel.setText("Enter a valid release year.");
+            errorLabel.setText("Enter a valid release year.");
             return;
         }
 
@@ -110,13 +110,13 @@ public class AddMediaController {
 
         try {
             if (mediaDAO.addMedia(media)) {
-                messageLabel.setText("Media added successfully!");
+                errorLabel.setText("Media added successfully!");
             } else {
-                messageLabel.setText("Could not save media.");
+                errorLabel.setText("Could not save media.");
             }
 
         } catch (Exception e) {
-            messageLabel.setText("Could not save media.");
+            errorLabel.setText("Could not save media.");
             e.printStackTrace();
         }
     }
