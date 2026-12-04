@@ -23,6 +23,8 @@ MediaVault is a JavaFX desktop application designed to help users organize and m
 - Manage concerts and upcoming events
 - User profile management
 - Persistent data storage using CSV files
+- Collection statistics displaying total, completed, and remaining media with a completion progress bar.
+- Surprise Me feature that randomly recommends unfinished media from the user's collection
 
 ## Technologies Used
 
@@ -112,9 +114,9 @@ This allows user information, media collections, and events to remain available 
 - Initial setup requires downloading Maven dependencies.
 - Additional platform compatibility testing may be needed.
 
-## UML Class Diagram
-
-The UML class diagram documents the relationships between the application's models, controllers, and data access classes.
+## UML and MVC Architecture
+The UML class diagram documents the relationships between the application's models, controllers, and data access classes. The MVC architecture diagram illustrates how the application components interact.
+[View UML and MVC Architecture Diagrams](UML.md)
 
 ## Project Purpose
 
