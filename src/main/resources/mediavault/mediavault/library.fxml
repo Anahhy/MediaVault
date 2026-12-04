@@ -20,6 +20,48 @@
                styleClass="subtitle"/>
     </VBox>
 
+    <!-- Collection statistics -->
+    <VBox spacing="10">
+
+        <Label text="Collection Statistics"
+               styleClass="subtitle"/>
+
+        <HBox spacing="40" alignment="CENTER_LEFT">
+
+            <VBox spacing="5">
+                <Label text="Total Media"/>
+                <Label fx:id="totalMediaLabel"
+                       text="0"
+                       style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="Completed"/>
+                <Label fx:id="completedMediaLabel"
+                       text="0"
+                       style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="Remaining"/>
+                <Label fx:id="remainingMediaLabel"
+                       text="0"
+                       style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+            </VBox>
+
+        </HBox>
+
+        <Label fx:id="completionLabel"
+               text="Collection Completion: 0%"/>
+
+        <ProgressBar fx:id="completionProgressBar"
+                     progress="0"
+                     maxWidth="Infinity"
+                     prefHeight="12"
+                     style="-fx-accent: #22a06b;"/>
+
+    </VBox>
+
     <HBox spacing="12">
         <TextField fx:id="searchField"
                    promptText="Search by title..."

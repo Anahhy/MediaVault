@@ -1,3 +1,4 @@
+
 package mediavault.mediavault.controllers;
 
 import mediavault.mediavault.dao.MediaDAO;
@@ -16,8 +17,9 @@ import java.util.List;
 
 /**
  * Controller for the My Library page (library.fxml).
- * Shows the user's media in a table that can be searched and filtered by
- * type, and lets them add, edit or delete items.
+ * Displays the user's media collection, collection statistics,
+ * completion progress, and options to search, filter, add,
+ * edit, and delete media.
  */
 public class LibraryController {
 
@@ -33,15 +35,22 @@ public class LibraryController {
     @FXML private TableColumn<Media, String> statusColumn;
     @FXML private TableColumn<Media, String> yearColumn;
 
+    // Collection statistics components
+    @FXML private Label totalMediaLabel;
+    @FXML private Label completedMediaLabel;
+    @FXML private Label remainingMediaLabel;
+    @FXML private Label completionLabel;
+    @FXML private ProgressBar completionProgressBar;
+
     private final MediaDAO mediaDAO = new MediaDAO();
 
     private int currentUserId;
     private String currentEmail;
 
     /**
-     * Called by JavaFX after the FXML is loaded. Allows several rows to be
-     * selected at once and tells each table column which value of a Media
-     * object to display.
+     * Initializes the media table and collection statistics.
+     * Allows multiple rows to be selected and assigns the
+     * appropriate Media values to each table column.
      */
     @FXML
     public void initialize() {
@@ -76,13 +85,15 @@ public class LibraryController {
                                 ? ""
                                 : c.getValue().getReleaseYear().toString()
                 ));
+
+        completionProgressBar.setProgress(0);
     }
 
     /**
-     * Stores the logged-in user, fills the type filter with "All" plus every
-     * media type the user has, and loads the table.
+     * Stores the logged-in user, fills the media type filter,
+     * and loads the user's media collection.
      *
-     * @param id    the id of the logged-in user
+     * @param id the id of the logged-in user
      * @param email the email of the logged-in user
      */
     public void setCurrentUser(int id, String email) {
@@ -109,7 +120,7 @@ public class LibraryController {
     }
 
     /**
-     * Handles the search box. Reloads the table using the new search text.
+     * Handles the search box and reloads the table.
      */
     @FXML
     public void searchMedia() {
@@ -117,7 +128,7 @@ public class LibraryController {
     }
 
     /**
-     * Handles the type filter. Reloads the table using the selected type.
+     * Handles the media type filter and reloads the table.
      */
     @FXML
     public void filterMedia() {
@@ -125,8 +136,49 @@ public class LibraryController {
     }
 
     /**
-     * Reloads the table with the user's media that match the search text and
-     * the selected type, newest first.
+     * Calculates and displays statistics for the user's
+     * entire media collection.
+     *
+     * @param mediaList all media belonging to the current user
+     */
+    private void updateStatistics(List<Media> mediaList) {
+
+        int total = mediaList.size();
+        int completed = 0;
+
+        // Count media items marked as completed.
+        for (Media media : mediaList) {
+            if (media.getStatus() != null
+                    && media.getStatus().trim().equalsIgnoreCase("Completed")) {
+                completed++;
+            }
+        }
+
+        int remaining = total - completed;
+
+        // Avoid division by zero when the collection is empty.
+        double progress = total == 0
+                ? 0.0
+                : (double) completed / total;
+
+        int percentage = (int) Math.round(progress * 100);
+
+        // Update the statistics displayed in the interface.
+        totalMediaLabel.setText(String.valueOf(total));
+        completedMediaLabel.setText(String.valueOf(completed));
+        remainingMediaLabel.setText(String.valueOf(remaining));
+
+        completionLabel.setText(
+                "Collection Completion: " + percentage + "%"
+        );
+
+        completionProgressBar.setProgress(progress);
+    }
+
+    /**
+     * Reloads the user's media collection, updates collection
+     * statistics, and displays items matching the search
+     * text and selected media type.
      */
     private void loadMedia() {
 
@@ -137,9 +189,15 @@ public class LibraryController {
 
             String selectedType = typeFilter.getValue();
 
+            List<Media> allMedia =
+                    mediaDAO.getAllMedia(currentUserId);
+
+            // Update statistics using the entire collection.
+            updateStatistics(allMedia);
+
             List<Media> filtered = new ArrayList<>();
 
-            for (Media media : mediaDAO.getAllMedia(currentUserId)) {
+            for (Media media : allMedia) {
 
                 if (media.getTitle() == null
                         || !media.getTitle().toLowerCase().contains(search)) {
@@ -165,7 +223,7 @@ public class LibraryController {
     }
 
     /**
-     * Handles the Add button. Opens the add-media form for the current user.
+     * Opens the add-media form for the current user.
      */
     @FXML
     public void openAddMedia() {
@@ -195,9 +253,9 @@ public class LibraryController {
     }
 
     /**
-     * Handles the Edit Selected button. Opens the add-media form filled in with
-     * the selected item so it can be changed. Shows a message instead if no
-     * row, or more than one row, is selected.
+     * Opens the add-media form with the selected item's
+     * existing information so the user can edit it.
+     * Requires exactly one selected row.
      */
     @FXML
     public void editSelected() {
@@ -241,9 +299,9 @@ public class LibraryController {
     }
 
     /**
-     * Handles the Delete Selected button. Asks for confirmation, deletes the
-     * selected rows through MediaDAO and refreshes the table. Shows a message
-     * instead if no rows are selected.
+     * Asks for confirmation before deleting selected media.
+     * Refreshes the table and collection statistics after
+     * the selected items are deleted.
      */
     @FXML
     public void deleteSelected() {
