@@ -11,24 +11,40 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 
+/**
+ * Controller for the "add concert" screen (add-event.fxml).
+ * Validates the form, saves a new concert through EventDAO, and returns to
+ * the events page once the concert has been saved.
+ */
 public class AddEventController {
 
     @FXML private TextField artistField;
     @FXML private TextField venueField;
     @FXML private TextField cityField;
     @FXML private DatePicker eventDatePicker;
-    @FXML private Label messageLabel;
+    @FXML private Label errorLabel;
 
     private final EventDAO eventDAO = new EventDAO();
 
     private int currentUserId;
     private String currentEmail;
 
+    /**
+     * Stores the logged-in user so new concerts are saved under their account.
+     *
+     * @param id    the id of the logged-in user
+     * @param email the email of the logged-in user
+     */
     public void setCurrentUser(int id, String email) {
         currentUserId = id;
         currentEmail = email;
     }
 
+    /**
+     * Handles the Save button. Checks that every field is filled in, saves
+     * the concert through EventDAO, and returns to the events page on
+     * success. If anything fails, an error message is shown instead.
+     */
     @FXML
     public void saveEvent() {
 
@@ -40,7 +56,7 @@ public class AddEventController {
                 || city.isBlank()
                 || eventDatePicker.getValue() == null) {
 
-            messageLabel.setText("Complete all fields.");
+            errorLabel.setText("Complete all fields.");
             return;
         }
 
@@ -55,19 +71,29 @@ public class AddEventController {
 
         try {
             if (eventDAO.addEvent(event)) {
-                messageLabel.setText("Concert added successfully!");
+                returnToEvents();
             } else {
-                messageLabel.setText("Could not save concert.");
+                errorLabel.setText("Could not save concert.");
             }
 
         } catch (Exception e) {
-            messageLabel.setText("Could not save concert.");
+            errorLabel.setText("Could not save concert.");
             e.printStackTrace();
         }
     }
 
+    /**
+     * Handles the Cancel button. Returns to the events page without saving.
+     */
     @FXML
     public void cancel() {
+        returnToEvents();
+    }
+
+    /**
+     * Reloads the main window for the current user and shows the events page.
+     */
+    private void returnToEvents() {
         try {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource(

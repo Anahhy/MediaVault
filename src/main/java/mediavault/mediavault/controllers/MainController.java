@@ -1,4 +1,3 @@
-
 package mediavault.mediavault.controllers;
 
 import javafx.fxml.FXML;
@@ -9,6 +8,11 @@ import javafx.scene.Scene;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
+/**
+ * Controller for the main window (main.fxml): the sidebar and the content area.
+ * Swaps the Home, Library, Events and Profile pages into the content area
+ * and handles logging out.
+ */
 public class MainController {
 
     @FXML
@@ -17,12 +21,25 @@ public class MainController {
     private int currentUserId;
     private String currentEmail;
 
+    /**
+     * Stores the logged-in user, passes it on to each page that is loaded,
+     * and shows the Home page.
+     *
+     * @param id    the id of the logged-in user
+     * @param email the email of the logged-in user
+     */
     public void setCurrentUser(int id, String email) {
         currentUserId = id;
         currentEmail = email;
         showHome();
     }
 
+    /**
+     * Loads one of the page FXML files into the content area and gives its
+     * controller the current user.
+     *
+     * @param page the name of the FXML file, without the .fxml extension
+     */
     private void loadPage(String page) {
         try {
             FXMLLoader loader = new FXMLLoader(
@@ -51,26 +68,41 @@ public class MainController {
         }
     }
 
+    /**
+     * Handles the Home sidebar button. Shows the Home page.
+     */
     @FXML
     public void showHome() {
         loadPage("home");
     }
 
+    /**
+     * Handles the My Library sidebar button. Shows the Library page.
+     */
     @FXML
     public void showLibrary() {
         loadPage("library");
     }
 
+    /**
+     * Handles the Artists &amp; Concerts sidebar button. Shows the Events page.
+     */
     @FXML
     public void showEvents() {
         loadPage("events");
     }
 
+    /**
+     * Handles the Profile sidebar button. Shows the Profile page.
+     */
     @FXML
     public void showProfile() {
         loadPage("profile");
     }
 
+    /**
+     * Handles the Log Out button. Returns to the login screen.
+     */
     @FXML
     public void logout() {
         try {
@@ -89,5 +121,3 @@ public class MainController {
         }
     }
 }
-
-

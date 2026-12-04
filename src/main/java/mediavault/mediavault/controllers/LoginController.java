@@ -10,14 +10,23 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 
+/**
+ * Controller for the login screen (login.fxml).
+ * Checks the entered credentials and opens the main window on success.
+ */
 public class LoginController {
 
     @FXML private TextField emailField;
     @FXML private PasswordField passwordField;
-    @FXML private Label messageLabel;
+    @FXML private Label errorLabel;
 
     private final UserDAO userDAO = new UserDAO();
 
+    /**
+     * Handles the Log In button. Validates the email and password through
+     * UserDAO; on success loads main.fxml and passes it the logged-in user,
+     * otherwise shows an error message.
+     */
     @FXML
     public void login() {
         try {
@@ -27,7 +36,7 @@ public class LoginController {
             );
 
             if (user == null) {
-                messageLabel.setText("Invalid email or password.");
+                errorLabel.setText("Invalid email or password.");
                 return;
             }
 
@@ -52,11 +61,14 @@ public class LoginController {
             stage.setTitle("Media Vault");
 
         } catch (Exception e) {
-            messageLabel.setText("Login failed.");
+            errorLabel.setText("Login failed.");
             e.printStackTrace();
         }
     }
 
+    /**
+     * Handles the Register link. Switches the window to the register screen.
+     */
     @FXML
     public void openRegister() {
         try {

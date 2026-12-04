@@ -11,6 +11,11 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 
+/**
+ * Controller for the Profile page (profile.fxml).
+ * Shows the user's email and lets them log out or permanently delete
+ * their account.
+ */
 public class ProfileController {
 
     @FXML private Label emailLabel;
@@ -20,6 +25,12 @@ public class ProfileController {
     private int currentUserId;
     private String currentEmail;
 
+    /**
+     * Stores the logged-in user and shows their email.
+     *
+     * @param id    the id of the logged-in user
+     * @param email the email of the logged-in user
+     */
     public void setCurrentUser(int id, String email) {
         currentUserId = id;
         currentEmail = email;
@@ -27,6 +38,9 @@ public class ProfileController {
         emailLabel.setText(email);
     }
 
+    /**
+     * Handles the Log Out button. Returns to the login screen.
+     */
     @FXML
     public void logout() {
 
@@ -47,6 +61,11 @@ public class ProfileController {
         }
     }
 
+    /**
+     * Handles the Delete Account button. Asks for confirmation, deletes the
+     * user's account and their media and events through UserDAO, then returns
+     * to the login screen.
+     */
     @FXML
     public void deleteAccount() {
 

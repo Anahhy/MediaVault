@@ -1,4 +1,3 @@
-
 package mediavault.mediavault.controllers;
 
 import mediavault.mediavault.dao.UserDAO;
@@ -10,52 +9,66 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 
+/**
+ * Controller for the register screen (register.fxml).
+ * Validates the form and creates a new account through UserDAO.
+ */
 public class RegisterController {
 
+    @FXML private TextField nameField;
     @FXML private TextField emailField;
     @FXML private PasswordField passwordField;
     @FXML private PasswordField confirmPasswordField;
-    @FXML private Label messageLabel;
+    @FXML private Label errorLabel;
 
     private final UserDAO userDAO = new UserDAO();
 
+    /**
+     * Handles the Create Account button. Checks that the required fields
+     * are filled in and the passwords match, then saves the new user and
+     * shows the result in the message label.
+     */
     @FXML
     public void register() {
 
+        String name = nameField.getText().trim();
         String email = emailField.getText().trim();
         String password = passwordField.getText();
         String confirm = confirmPasswordField.getText();
 
         if (email.isBlank() || password.isBlank()
                 || confirm.isBlank()) {
-            messageLabel.setText("Complete all fields.");
+            errorLabel.setText("Complete all fields.");
             return;
         }
 
         if (!password.equals(confirm)) {
-            messageLabel.setText("Passwords do not match.");
+            errorLabel.setText("Passwords do not match.");
             return;
         }
 
         try {
-            boolean success = userDAO.register("", email, password);
+            boolean success = userDAO.register(name, email, password);
 
             if (success) {
-                messageLabel.setText(
+                errorLabel.setText(
                         "Account created! Please log in."
                 );
             } else {
-                messageLabel.setText(
+                errorLabel.setText(
                         "An account with this email already exists."
                 );
             }
 
         } catch (Exception e) {
-            messageLabel.setText("Registration error.");
+            errorLabel.setText("Registration error.");
             e.printStackTrace();
         }
     }
 
+    /**
+     * Handles the Log In link. Switches the window back to the login screen.
+     */
     @FXML
     public void backToLogin() {
         try {
@@ -73,9 +86,12 @@ public class RegisterController {
         }
     }
 
+    /**
+     * Alias for backToLogin(), kept for compatibility with any FXML that
+     * still references this handler name.
+     */
     @FXML
     public void openLogin() {
         backToLogin();
     }
 }
-

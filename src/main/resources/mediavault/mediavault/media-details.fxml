@@ -1,4 +1,3 @@
-
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.*?>
@@ -9,6 +8,7 @@
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="mediavault.mediavault.controllers.MediaDetailsController"
       spacing="20"
+      stylesheets="@style.css"
       styleClass="page">
 
     <padding>
