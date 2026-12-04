@@ -17,8 +17,8 @@
         </padding>
 
         <VBox spacing="5">
-            <Label text="Add to Your Library" styleClass="page-title"/>
-            <Label text="Save a new item to your collection."
+            <Label fx:id="pageTitleLabel" text="Add to Your Library" styleClass="page-title"/>
+            <Label fx:id="subtitleLabel" text="Save a new item to your collection."
                    styleClass="subtitle"/>
         </VBox>
 

@@ -42,6 +42,10 @@
 
         <Region HBox.hgrow="ALWAYS"/>
 
+        <Button text="Edit Selected"
+                onAction="#editSelected"
+                styleClass="secondary-button"/>
+
         <Button text="Delete Selected"
                 onAction="#deleteSelected"
                 styleClass="danger-button"/>
@@ -76,4 +80,3 @@
     </TableView>
 
 </VBox>
-

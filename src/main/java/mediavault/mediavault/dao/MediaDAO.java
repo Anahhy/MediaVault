@@ -146,6 +146,52 @@ public class MediaDAO {
     }
 
     /**
+     * Replaces the saved details of one of a user's items. The item to replace
+     * is found by the id and user id of the given item.
+     *
+     * @param media the item holding the new details
+     * @return true if the item was found and updated, false if the user has no
+     *         item with that id
+     * @throws SQLException if the file cannot be read or written
+     */
+    public boolean updateMedia(Media media) throws SQLException {
+
+        List<String[]> rows = readSafely();
+        boolean updated = false;
+
+        for (int i = 0; i < rows.size(); i++) {
+
+            String[] row = rows.get(i);
+
+            if (number(row, 0) == media.getId()
+                    && number(row, 1) == media.getUserId()) {
+
+                rows.set(i, new String[]{
+                        String.valueOf(media.getId()),
+                        String.valueOf(media.getUserId()),
+                        safe(media.getTitle()),
+                        safe(media.getType()),
+                        safe(media.getGenre()),
+                        safe(media.getPlatform()),
+                        safe(media.getStatus()),
+                        media.getReleaseYear() == null
+                                ? "" : media.getReleaseYear().toString(),
+                        safe(media.getNotes())
+                });
+
+                updated = true;
+                break;
+            }
+        }
+
+        if (updated) {
+            writeSafely(rows);
+        }
+
+        return updated;
+    }
+
+    /**
      * Deletes one of a user's items.
      *
      * @param id     the id of the item to delete

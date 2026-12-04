@@ -17,7 +17,7 @@ import java.util.List;
 /**
  * Controller for the My Library page (library.fxml).
  * Shows the user's media in a table that can be searched and filtered by
- * type, and lets them add new items or delete selected ones.
+ * type, and lets them add, edit or delete items.
  */
 public class LibraryController {
 
@@ -185,6 +185,52 @@ public class LibraryController {
             controller.setCurrentUser(
                     currentUserId, currentEmail
             );
+
+            Stage stage = (Stage) mediaTable.getScene().getWindow();
+            stage.setScene(new Scene(root));
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Handles the Edit Selected button. Opens the add-media form filled in with
+     * the selected item so it can be changed. Shows a message instead if no
+     * row, or more than one row, is selected.
+     */
+    @FXML
+    public void editSelected() {
+
+        List<Media> selected = new ArrayList<>(
+                mediaTable.getSelectionModel().getSelectedItems()
+        );
+
+        if (selected.size() != 1) {
+            new Alert(
+                    Alert.AlertType.INFORMATION,
+                    "Select exactly one row to edit."
+            ).showAndWait();
+            return;
+        }
+
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/mediavault/mediavault/add-media.fxml"
+                    )
+            );
+
+            Parent root = loader.load();
+
+            AddMediaController controller =
+                    loader.getController();
+
+            controller.setCurrentUser(
+                    currentUserId, currentEmail
+            );
+
+            controller.setMediaToEdit(selected.get(0));
 
             Stage stage = (Stage) mediaTable.getScene().getWindow();
             stage.setScene(new Scene(root));
