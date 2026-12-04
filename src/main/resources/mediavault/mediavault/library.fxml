@@ -62,6 +62,24 @@
 
     </VBox>
 
+    <!-- Random media recommendation -->
+    <HBox alignment="CENTER_LEFT" spacing="12">
+
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="Can't decide what to experience next?"
+                   style="-fx-font-weight: bold;"/>
+            <Label text="Get a random recommendation from your unfinished collection."
+                   styleClass="subtitle"
+                   wrapText="true"/>
+        </VBox>
+
+        <Button text="Surprise Me"
+                onAction="#recommendRandomMedia"
+                styleClass="primary-button"/>
+
+    </HBox>
+
+    <!-- Search and filter controls -->
     <HBox spacing="12">
         <TextField fx:id="searchField"
                    promptText="Search by title..."
